@@ -260,6 +260,10 @@ string url = "http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-
 UpdateVis(url);
 ```
 
+Run your app and it should show this map (if you use sample URL):
+
+![](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_viz_mobile.png?aa)
+
 ## 7. Adding additional data: pins, user location etc. to the map
 
 ### Android
