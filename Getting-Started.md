@@ -121,7 +121,7 @@ public class MainActivity : Activity
 
 ### iOS  
 
-## 5. Configuring map using viz.json of your CARTO visualization (optional)
+## 6. Configuring map using viz.json of your CARTO visualization (optional)
 
 ### Android
 
@@ -255,7 +255,47 @@ Run your app and it should show this map (if you use sample URL):
 
 ### iOS
 
-## 6. Adding additional data: pins, user location etc. to the map
+Open your Main.storyboard file and click on your "View", then under *Properties* and *Identity* change the Name to Map and Class to **MapView**, from standard **UIView**. This lets the storyboard know it's supposed to inherit from MapView. It should look like this:
+
+![](https://raw.githubusercontent.com/CartoDB/mobile-dotnet-samples/issue-3/sample-xamarin-identity.png?aa)
+
+Now that your View know's it's not a UIView, let's do the same to the controller. It should inherit from **GLKit.GLKViewController**. You then register your license and set up a basic map. 
+
+Your controller should look like this:
+
+```
+public partial class ViewController : GLKit.GLKViewController
+{
+	const string LICENSE = "<YOUR-LICENSE-KEY>";
+
+	protected MapView MapView { get { return View as MapView; } }
+
+	protected Projection BaseProjection = new EPSG3857();
+
+	public ViewController(IntPtr handle) : base(handle)
+	{
+		MapView.RegisterLicense(LICENSE);
+	}
+
+	public override void ViewDidLoad()
+	{
+		base.ViewDidLoad();
+
+		// Initialize map
+		var styleAsset = AssetUtils.LoadAsset("nutibright-v2a.zip");
+		var baseLayer = new CartoOnlineVectorTileLayer("nutiteq.osm", new ZippedAssetPackage(styleAsset));
+		MapView.Layers.Add(baseLayer);
+
+		// 3. Set default location and zoom
+		MapPos berlin = BaseProjection.FromWgs84(new MapPos(13.38933, 52.51704));
+		MapView.SetFocusPos(berlin, 0);
+		MapView.SetZoom(10, 0);
+	}
+
+}
+```
+
+## 7. Adding additional data: pins, user location etc. to the map
 
 ### Android
 ### iOS
