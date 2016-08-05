@@ -127,85 +127,27 @@ public class MainActivity : Activity
 
 Add MyCartoVisBuilder.cs:
 ```
-public class MyCartoVisBuilder : CartoVisBuilder
+void UpdateVis(string url)
 {
-	VectorLayer vectorLayer; // vector layer for popups
-	MapView mapView;
-
-	public MyCartoVisBuilder(MapView mapView, VectorLayer vectorLayer)
+	ThreadPool.QueueUserWorkItem(delegate
 	{
-		this.mapView = mapView;
-		this.vectorLayer = vectorLayer;
-	}
+		MapView.Layers.Clear();
 
-	public override void SetCenter(MapPos mapPos)
-	{
-		mapView.SetFocusPos(mapView.Options.BaseProjection.FromWgs84(mapPos), 1.0f);
-	}
+		// Create VIS loader
+		CartoVisLoader loader = new CartoVisLoader();
+		loader.DefaultVectorLayerMode = true;
+		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView);
 
-	public override void SetZoom(float zoom)
-	{
-		mapView.SetZoom(zoom, 1.0f);
-	}
-
-	public override void AddLayer(Layer layer, Variant attributes)
-	{
-		// Add the layer to the map view
-		mapView.Layers.Add(layer);
-
-		// Check if the layer has info window. In that case will add a custom UTF grid event listener to the layer.
-		Variant infoWindow = attributes.GetObjectElement("infowindow");
-
-		if (infoWindow.Type == VariantType.VariantTypeObject)
+		try
 		{
-			TileLayer tileLayer = (TileLayer)layer;
-			tileLayer.UTFGridEventListener = new MyUTFGridEventListener(vectorLayer, infoWindow);
+			loader.LoadVis(builder, url);
 		}
-	}
-}
-```
+		catch (Exception e)
+		{
+			Toast.MakeText(this, e.Message, ToastLength.Short);
+		}
 
-Add MyUTFGridEventListener.cs:
-```
-public class MyUTFGridEventListener : UTFGridEventListener
-{
-	VectorLayer vectorLayer;
-	//Variant infoWindow;
-
-	public MyUTFGridEventListener(VectorLayer vectorLayer, Variant infoWindow)
-	{
-		this.vectorLayer = vectorLayer;
-		//this.infoWindow = infoWindow;
-	}
-
-	public override bool OnUTFGridClicked(UTFGridClickInfo clickInfo)
-	{
-		LocalVectorDataSource vectorDataSource = (LocalVectorDataSource)vectorLayer.DataSource;
-
-		// Clear previous popups
-		vectorDataSource.Clear();
-
-		// Multiple vector elements can be clicked at the same time, we only care about the one
-		// Check the type of vector element
-		BalloonPopup clickPopup = null;
-		BalloonPopupStyleBuilder styleBuilder = new BalloonPopupStyleBuilder();
-
-		// Configure style
-		styleBuilder.LeftMargins = new BalloonPopupMargins(0, 0, 0, 0);
-		styleBuilder.TitleMargins = new BalloonPopupMargins(6, 3, 6, 3);
-
-		// Make sure this label is shown on top all other labels
-		styleBuilder.PlacementPriority = 10;
-
-		// Show clicked element variant as JSON string
-		string desc = clickInfo.ElementInfo.ToString();
-
-		clickPopup = new BalloonPopup(clickInfo.ClickPos, styleBuilder.BuildStyle(), "Clicked", desc);
-
-		vectorDataSource.Add(clickPopup);
-
-		return true;
-	}
+	});
 }
 ```
 
@@ -217,15 +159,10 @@ void UpdateVis(string url)
 	{
 		MapView.Layers.Clear();
 
-		// Create overlay layer for Popups
-		Projection projection = MapView.Options.BaseProjection;
-		LocalVectorDataSource source = new LocalVectorDataSource(projection);
-		VectorLayer layer = new VectorLayer(source);
-
 		// Create VIS loader
 		CartoVisLoader loader = new CartoVisLoader();
 		loader.DefaultVectorLayerMode = true;
-		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView, layer);
+		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView);
 
 		try
 		{
@@ -236,7 +173,6 @@ void UpdateVis(string url)
 			Toast.MakeText(this, e.Message, ToastLength.Short);
 		}
 
-		MapView.Layers.Add(layer);
 	});
 }
 ```
