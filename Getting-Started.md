@@ -268,12 +268,44 @@ Run your app and it should show this map (if you use sample URL):
 
 ## 7. Adding additional data: pins, user location etc. to the map
 You can add Points, Markers, Polylines, Polygons, even 3D objects to the map with our SDK.  
-Here is most basic sample: add simple Marker. With our SDK you do not add directly objects to map, as we try to keep them organized as Layers. So, you add first a special in-memory data source where objects are kept, then a VectorLayer which uses the DataSource, and finally add the Layer to the map. For Markers in VectorLayer you need to define also style.
 
-### Android
-### iOS
+Here is most basic sample: add simple Marker. With our SDK you do not add directly objects to map, as we try to keep them organized as Layers. So, you add first a special in-memory data source where objects are kept, then a VectorLayer which uses the DataSource, and finally add the Layer to the map. For Markers in VectorLayer you need to define also style.  
 
-The result should look like this:
+To achieve this, we're going to use Extension methods (not a requirement). Create a static class called MapExtensions to the shared projet. It should look like this:
+```
+public static class MapExtensions
+{
+	public static void AddMarkerToPosition(this MapView map, double x, double y)
+	{
+		// Create a new layer
+		Projection projection = map.Options.BaseProjection;
+		LocalVectorDataSource datasource = new LocalVectorDataSource(projection);
+		VectorLayer layer = new VectorLayer(datasource);
+
+		// Add layer to map
+		map.Layers.Add(layer);
+
+		MarkerStyleBuilder builder = new MarkerStyleBuilder();
+		builder.Size = 30;
+		builder.Color = new Carto.Graphics.Color(0, 255, 0, 1);
+
+		// Set marker position and style
+		MapPos position = projection.FromWgs84(new MapPos(x, y));
+		MarkerStyle style = builder.BuildStyle();
+
+		// Create marker and add it to the source
+		Marker marker = new Marker(position, style);
+		datasource.Add(marker);                                       
+	}
+}
+```
+
+Then simply call it from your Activity or Controller as such:
+```
+MapView.AddMarkerToPosition(24.646469, 59.426939);
+```
+
+The coordinates point to Tallinn, Estonia. The result should look like this:
 
 ![pin sample](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_pin_mobile.png)
 
