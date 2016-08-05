@@ -2,7 +2,8 @@
 
 This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It's made a common use-case: you have some map-based that you want to visualize on a mobile map, and possibly in web as well. Then you may want to add some interactions with your map view.
 
-Overview:
+*Overview*  
+
 1. Uploading your data to carto.com, create a map visualization (optional)  
 2. Creating a license key for your app in carto.com key management  
     2.1 Android  
