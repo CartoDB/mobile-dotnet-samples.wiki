@@ -19,6 +19,7 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 7. Adding additional data: pins, user location etc. to the map  
   * Android  
   * iOS  
+8. Additional materials
 
 ## 1. Uploading your data to carto.com
 * Open http://carto.com, create new accountor sign in with an existing one
@@ -266,10 +267,23 @@ Run your app and it should show this map (if you use sample URL):
 ![](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_viz_mobile.png?aa)
 
 ## 7. Adding additional data: pins, user location etc. to the map
+You can add Points, Markers, Polylines, Polygons, even 3D objects to the map with our SDK.  
+Here is most basic sample: add simple Marker. With our SDK you do not add directly objects to map, as we try to keep them organized as Layers. So, you add first a special in-memory data source where objects are kept, then a VectorLayer which uses the DataSource, and finally add the Layer to the map. For Markers in VectorLayer you need to define also style.
 
 ### Android
 ### iOS
 
+The result should look like this:
+
+![pin sample](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_pin_mobile.png)
+
+## 8. Additional materials
+
+We have sample apps for all major mobile platforms:
+
+* Android: https://github.com/CartoDB/mobile-android-samples 
+* iOS: https://github.com/CartoDB/mobile-ios-samples 
+* .NET for Xamarin (Android, iOS) and Windows Phone 10: https://github.com/CartoDB/mobile-dotnet-samples 
 
 
 
