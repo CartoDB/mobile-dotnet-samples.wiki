@@ -123,8 +123,6 @@ public class MainActivity : Activity
 
 ## 5. Configuring map using viz.json of your CARTO visualization (optional)
 
-### Android
-
 Add MyCartoVisBuilder.cs:
 ```
 public class MyCartoVisBuilder : CartoVisBuilder
@@ -207,6 +205,47 @@ public class MyUTFGridEventListener : UTFGridEventListener
 		return true;
 	}
 }
+```
+
+### Android
+
+Add the following method to your activity class:
+```
+void UpdateVis(string url)
+{
+	ThreadPool.QueueUserWorkItem(delegate
+	{
+		MapView.Layers.Clear();
+
+		// Create overlay layer for Popups
+		Projection projection = MapView.Options.BaseProjection;
+		LocalVectorDataSource source = new LocalVectorDataSource(projection);
+		VectorLayer layer = new VectorLayer(source);
+
+		// Create VIS loader
+		CartoVisLoader loader = new CartoVisLoader();
+		loader.DefaultVectorLayerMode = true;
+		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView, layer);
+
+		try
+		{
+			loader.LoadVis(builder, url);
+		}
+		catch (Exception e)
+		{
+			Toast.MakeText(this, e.Message, ToastLength.Short);
+		}
+
+		MapView.Layers.Add(layer);
+	});
+}
+```
+
+Add the following snippet to your activity's OnCreate:
+```
+// 4. Load vis
+string url = "http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-5404a6a683d5/viz.json";
+UpdateVis(url);
 ```
 
 ### iOS
