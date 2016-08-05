@@ -300,7 +300,7 @@ public static class MapExtensions
 }
 ```
 
-Then simply call it from your Activity or Controller as such:
+Then simply call it from your Activity or Controller as such (a good place for calling it would be after setting the VIS layer): 
 ```
 MapView.AddMarkerToPosition(24.646469, 59.426939);
 ```
