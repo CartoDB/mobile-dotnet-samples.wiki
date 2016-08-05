@@ -119,7 +119,6 @@ public class MainActivity : Activity
 ```
 **NB!** Do not SetContentView() twice in your application. Two approaches here are written as an example
 
-### iOS  
 ### iOS
 
 Open your Main.storyboard file and click on your "View", then under *Properties* and *Identity* change the Name to Map and Class to **MapView**, from standard **UIView**. This lets the storyboard know it's supposed to inherit from MapView. It should look like this:
@@ -161,6 +160,8 @@ public partial class ViewController : GLKit.GLKViewController
 
 }
 ```
+
+You should now see a basic world map.
 
 ## 6. Configuring map using viz.json of your CARTO visualization (optional)
 
@@ -252,7 +253,7 @@ void UpdateVis(string url)
 	});
 }
 ```
-Add the following snipper to your Controller's ViewDidLoad:
+Add the following snippet to your Controller's ViewDidLoad:
 ```
 // 4. Load vis
 string url = "http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-5404a6a683d5/viz.json";
