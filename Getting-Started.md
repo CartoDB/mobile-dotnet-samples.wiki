@@ -123,6 +123,8 @@ public class MainActivity : Activity
 
 ## 5. Configuring map using viz.json of your CARTO visualization (optional)
 
+### Android
+
 Add MyCartoVisBuilder.cs:
 ```
 public class MyCartoVisBuilder : CartoVisBuilder
@@ -206,8 +208,6 @@ public class MyUTFGridEventListener : UTFGridEventListener
 	}
 }
 ```
-
-### Android
 
 Add the following method to your activity class:
 ```
