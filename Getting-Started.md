@@ -287,7 +287,7 @@ public static class MapExtensions
 
 		MarkerStyleBuilder builder = new MarkerStyleBuilder();
 		builder.Size = 30;
-		builder.Color = new Carto.Graphics.Color(0, 255, 0, 1);
+		builder.Color = new Carto.Graphics.Color(0, 255, 0, 255);
 
 		// Set marker position and style
 		MapPos position = projection.FromWgs84(new MapPos(x, y));
