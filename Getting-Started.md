@@ -42,6 +42,7 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 * Right click Packages -> Add Package
 * Search for **Carto Mobile SDK for Xamarin** (NB! Be sure to have ticked **Show pre-release packages**) and add it
 
+* Additionally, download https://nutifront.s3.amazonaws.com/releases/nutibright-v3.zip and add it as an Asset (Android; make sure its **Build Action** is AndroidAsset) or Resource (iOS; make sure its **Build Action** is BundleResource)
 ## 5. Adding MapView to your app  
 
 ### Android  
