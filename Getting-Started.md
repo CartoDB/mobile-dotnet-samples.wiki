@@ -8,14 +8,17 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 2. Creating a license key for your app in carto.com key management  
   * Android  
   * iOS  
-1. Creating a minimal mobile app  
-1. Adding Carto Mobile SDK for Xamarin package  
-4. Adding CARTO MapView to your app  
+3. Creating a minimal mobile app  
+4. Adding Carto Mobile SDK for Xamarin package  
+5. Adding CARTO MapView to your app  
   * Android  
   * iOS  
-
-5. Configuring map using viz.json of your CARTO visualization (optional)
-6. Adding additional data: pins, user location etc. to the map
+6. Configuring map using viz.json of your CARTO visualization (optional)  
+  * Android  
+  * iOS  
+7. Adding additional data: pins, user location etc. to the map  
+  * Android  
+  * iOS  
 
 ## 1. Uploading your data to carto.com
 * Open http://carto.com, create new accountor sign in with an existing one
@@ -117,6 +120,102 @@ public class MainActivity : Activity
 **NB!** Do not SetContentView() twice in your application. Two approaches here are written as an example
 
 ### iOS  
+
+## 5. Configuring map using viz.json of your CARTO visualization (optional)
+
+### Android
+
+Add MyCartoVisBuilder.cs:
+```
+public class MyCartoVisBuilder : CartoVisBuilder
+{
+	VectorLayer vectorLayer; // vector layer for popups
+	MapView mapView;
+
+	public MyCartoVisBuilder(MapView mapView, VectorLayer vectorLayer)
+	{
+		this.mapView = mapView;
+		this.vectorLayer = vectorLayer;
+	}
+
+	public override void SetCenter(MapPos mapPos)
+	{
+		mapView.SetFocusPos(mapView.Options.BaseProjection.FromWgs84(mapPos), 1.0f);
+	}
+
+	public override void SetZoom(float zoom)
+	{
+		mapView.SetZoom(zoom, 1.0f);
+	}
+
+	public override void AddLayer(Layer layer, Variant attributes)
+	{
+		// Add the layer to the map view
+		mapView.Layers.Add(layer);
+
+		// Check if the layer has info window. In that case will add a custom UTF grid event listener to the layer.
+		Variant infoWindow = attributes.GetObjectElement("infowindow");
+
+		if (infoWindow.Type == VariantType.VariantTypeObject)
+		{
+			TileLayer tileLayer = (TileLayer)layer;
+			tileLayer.UTFGridEventListener = new MyUTFGridEventListener(vectorLayer, infoWindow);
+		}
+	}
+}
+```
+
+Add MyUTFGridEventListener.cs:
+```
+public class MyUTFGridEventListener : UTFGridEventListener
+{
+	VectorLayer vectorLayer;
+	//Variant infoWindow;
+
+	public MyUTFGridEventListener(VectorLayer vectorLayer, Variant infoWindow)
+	{
+		this.vectorLayer = vectorLayer;
+		//this.infoWindow = infoWindow;
+	}
+
+	public override bool OnUTFGridClicked(UTFGridClickInfo clickInfo)
+	{
+		LocalVectorDataSource vectorDataSource = (LocalVectorDataSource)vectorLayer.DataSource;
+
+		// Clear previous popups
+		vectorDataSource.Clear();
+
+		// Multiple vector elements can be clicked at the same time, we only care about the one
+		// Check the type of vector element
+		BalloonPopup clickPopup = null;
+		BalloonPopupStyleBuilder styleBuilder = new BalloonPopupStyleBuilder();
+
+		// Configure style
+		styleBuilder.LeftMargins = new BalloonPopupMargins(0, 0, 0, 0);
+		styleBuilder.TitleMargins = new BalloonPopupMargins(6, 3, 6, 3);
+
+		// Make sure this label is shown on top all other labels
+		styleBuilder.PlacementPriority = 10;
+
+		// Show clicked element variant as JSON string
+		string desc = clickInfo.ElementInfo.ToString();
+
+		clickPopup = new BalloonPopup(clickInfo.ClickPos, styleBuilder.BuildStyle(), "Clicked", desc);
+
+		vectorDataSource.Add(clickPopup);
+
+		return true;
+	}
+}
+```
+
+### iOS
+
+## 6. Adding additional data: pins, user location etc. to the map
+
+### Android
+### iOS
+
 
 
 
