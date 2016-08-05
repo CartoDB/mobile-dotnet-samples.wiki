@@ -15,10 +15,10 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
   * iOS  
 
 1. First ordered list item  
-2. Another item  
-  * Unordered sub-list  
+2. Creating a license key for your app in carto.com key management  
+  * Android  
+  * iOS  
 1. Actual numbers don't matter, just that it's a number  
-⋅⋅1. Ordered sub-list  
 4. And another item.  
 
 ## 1. Uploading your data to carto.com
