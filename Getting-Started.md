@@ -39,5 +39,82 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 ## 5. Adding MapView to your app  
 
 ### Android  
+* Remove the template code (Button and click counter) from MainActivity.cs
+* Remove tempate code from Main.axml
+
+Your Main.axml should look like:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="25px"
+    android:minHeight="25px">
+    <carto.ui.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</RelativeLayout>
+```
+Or, alternatively, if you prefer to write your view programmatically, it should look like:
+```
+using Android.Content;
+using Carto.Ui;
+
+namespace CartoSample.Droid
+{
+	public class MyMapView : MapView
+	{
+		public MyMapView(Context context) : base (context)
+		{
+			
+		}
+	}
+}
+```
+
+At this point your MainActivity.cs should look like:
+```
+[Activity(Label = "Carto Xamarin Sample", MainLauncher = true, Icon = "@mipmap/icon")]
+public class MainActivity : Activity
+{
+	const string LICENSE = "<YOUR-LICENSE-KEY>";
+
+	protected MapView MapView { get; set; }
+	protected Projection BaseProjection = new EPSG3857();
+
+	protected override void OnCreate(Bundle savedInstanceState)
+	{
+		base.OnCreate(savedInstanceState);
+
+		// Register license
+		MapView.RegisterLicense(LICENSE, ApplicationContext);
+
+		// Set our view from the "main" layout resource
+		SetContentView(Resource.Layout.Main);
+		MapView = (MapView)FindViewById(Resource.Id.mapView);
+
+		// Set our view from a View.cs file
+		MapView = new MapView(this);
+		SetContentView(MapView);
+
+		// 2. Add base map
+		AssetPackage styleAssets = new ZippedAssetPackage(AssetUtils.LoadAsset("nutibright-v2a.zip"));
+		CartoOnlineVectorTileLayer baseLayer = new CartoOnlineVectorTileLayer("nutiteq.osm", styleAssets);
+		MapView.Layers.Add(baseLayer);
+
+		// 3. Set default location and zoom
+		MapPos berlin = BaseProjection.FromWgs84(new MapPos(13.38933, 52.51704));
+		MapView.SetFocusPos(berlin, 0);
+		MapView.SetZoom(10, 0);
+	}
+}
+```
+**NB!** Please do not SetContentView() twice in your application. It only serves as a sample
 
 ### iOS  
+
+
+
+
