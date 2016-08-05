@@ -120,78 +120,6 @@ public class MainActivity : Activity
 **NB!** Do not SetContentView() twice in your application. Two approaches here are written as an example
 
 ### iOS  
-
-## 6. Configuring map using viz.json of your CARTO visualization (optional)
-
-### Android
-
-Add MyCartoVisBuilder.cs:
-```
-public class MyCartoVisBuilder : CartoVisBuilder
-{
-	MapView mapView;
-
-	public MyCartoVisBuilder(MapView mapView)
-	{
-		this.mapView = mapView;
-	}
-
-	public override void SetCenter(MapPos mapPos)
-	{
-		mapView.SetFocusPos(mapView.Options.BaseProjection.FromWgs84(mapPos), 1.0f);
-	}
-
-	public override void SetZoom(float zoom)
-	{
-		mapView.SetZoom(zoom, 1.0f);
-	}
-
-	public override void AddLayer(Layer layer, Variant attributes)
-	{
-		// Add the layer to the map view
-		mapView.Layers.Add(layer);
-	}
-}
-```
-
-Add the following method to your activity class:
-```
-void UpdateVis(string url)
-{
-	ThreadPool.QueueUserWorkItem(delegate
-	{
-		MapView.Layers.Clear();
-
-		// Create VIS loader
-		CartoVisLoader loader = new CartoVisLoader();
-		loader.DefaultVectorLayerMode = true;
-		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView);
-
-		try
-		{
-			loader.LoadVis(builder, url);
-		}
-		catch (Exception e)
-		{
-			Toast.MakeText(this, e.Message, ToastLength.Short);
-		}
-
-	});
-}
-```
-
-Add the following snippet to your activity's OnCreate:
-```
-// 4. Load vis
-string url = "http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-5404a6a683d5/viz.json";
-UpdateVis(url);
-```
-
-Run your app and it should show this map (if you use sample URL):
-
-![](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_viz_mobile.png?aa)
-
-
 ### iOS
 
 Open your Main.storyboard file and click on your "View", then under *Properties* and *Identity* change the Name to Map and Class to **MapView**, from standard **UIView**. This lets the storyboard know it's supposed to inherit from MapView. It should look like this:
@@ -232,6 +160,103 @@ public partial class ViewController : GLKit.GLKViewController
 	}
 
 }
+```
+
+## 6. Configuring map using viz.json of your CARTO visualization (optional)
+
+Add MyCartoVisBuilder.cs to shared project, as this is common logic:
+```
+public class MyCartoVisBuilder : CartoVisBuilder
+{
+	MapView mapView;
+
+	public MyCartoVisBuilder(MapView mapView)
+	{
+		this.mapView = mapView;
+	}
+
+	public override void SetCenter(MapPos mapPos)
+	{
+		mapView.SetFocusPos(mapView.Options.BaseProjection.FromWgs84(mapPos), 1.0f);
+	}
+
+	public override void SetZoom(float zoom)
+	{
+		mapView.SetZoom(zoom, 1.0f);
+	}
+
+	public override void AddLayer(Layer layer, Variant attributes)
+	{
+		// Add the layer to the map view
+		mapView.Layers.Add(layer);
+	}
+}
+```
+
+### Android
+
+Add the following method to your activity class:
+```
+void UpdateVis(string url)
+{
+	ThreadPool.QueueUserWorkItem(delegate
+	{
+		MapView.Layers.Clear();
+
+		// Create VIS loader
+		CartoVisLoader loader = new CartoVisLoader();
+		loader.DefaultVectorLayerMode = true;
+		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView);
+
+		try
+		{
+			loader.LoadVis(builder, url);
+		}
+		catch (Exception e)
+		{
+			Toast.MakeText(this, e.Message, ToastLength.Short);
+		}
+
+	});
+}
+```
+
+Add the following snippet to your activity's OnCreate:
+```
+// 4. Load vis
+string url = "http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-5404a6a683d5/viz.json";
+UpdateVis(url);
+```
+### iOS
+
+Add the following method to your ViewController:
+```
+void UpdateVis(string url)
+{
+	InvokeInBackground(delegate {
+		MapView.Layers.Clear();
+
+		// Create VIS loader
+		CartoVisLoader loader = new CartoVisLoader();
+		loader.DefaultVectorLayerMode = true;
+		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView);
+
+		try
+		{
+			loader.LoadVis(builder, url);
+		}
+		catch (Exception e)
+		{
+			Console.WriteLine(e.Message);
+		}
+	});
+}
+```
+Add the following snipper to your Controller's ViewDidLoad:
+```
+// 4. Load vis
+string url = "http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-5404a6a683d5/viz.json";
+UpdateVis(url);
 ```
 
 ## 7. Adding additional data: pins, user location etc. to the map
