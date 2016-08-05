@@ -34,3 +34,5 @@ Overview:
 * Search for *Carto Mobile SDK for Xamarin* (be sure you have ticked *'Show pre-release packages'*) and add it
 
 ## 5. Add MapView to your app.
+	### 5.1 Android
+	### 5.2 iOS
