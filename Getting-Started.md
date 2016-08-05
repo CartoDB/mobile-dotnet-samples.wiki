@@ -5,8 +5,8 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 **Overview**  
 1. Uploading your data to carto.com, create a map visualization (optional)  
 2. Creating a license key for your app in carto.com key management  
-	2.1 Android  
-	2.2 iOS  
+    2.1 Android  
+    2.2 iOS  
 3. Creating a minimal mobile app  
 4. Adding Carto Mobile SDK for Xamarin package  
 5. Adding CARTO MapView to your app  
@@ -20,8 +20,8 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 * Click Share map, and in this page you will get a URL ending with viz.json, same json is used in Carto.js also.
 
 ## 2. Creating a lience key for your app in carto.com key management
-    ### 2.1 Android
-    ### 2.2 iOS
+### 2.1 Android
+### 2.2 iOS
 * For your own app or new app take a note of the **Bundle Identifier** of your app - this was provided in the previous step. You define it in the app project when you add app, usually something something in com._yourcompany.yourapp_ format
 * Open carto.com and go to **Settings** (your avatar icon in top right of Dashboard) > **Your API Keys**. You should find **Mobile Apps** tab, where you can add new apps. _If you do not have Mobile Apps, then contact mobile-support@carto.com to activate it._
 * Add new app, select _iOS_ as type and provide your Bundle ID. This will generate you _License Key_ what you need for your code
@@ -34,5 +34,5 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 * Search for *Carto Mobile SDK for Xamarin* (be sure you have ticked *'Show pre-release packages'*) and add it
 
 ## 5. Add MapView to your app.
-	### 5.1 Android
-	### 5.2 iOS
+### 5.1 Android
+### 5.2 iOS
