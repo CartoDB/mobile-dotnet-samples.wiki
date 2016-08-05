@@ -30,7 +30,7 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
 * Add new app, select _iOS_ as type and provide your app's Bundle Identifier (in Info.plist under **Identity**). This will generate your _License Key_ that you need to register for CARTO's services
 
 ## 3. Creating a basic mobile app
-* Create a new *Single View Application* in Xamarin (if you wish to develop multi-platform, choose *Native Single View Application* with a *Shared Library*)
+* Create a new *Single View Application* in Xamarin (if you wish to develop multi-platform, choose Single View Application under **Native** and tick **Use Shared Library**)
 
 ## 4. Adding Carto Mobile SDK for Xamarin package
 * Right click Packages -> Add Package
