@@ -111,7 +111,7 @@ public class MainActivity : Activity
 	}
 }
 ```
-**NB!** Please do not SetContentView() twice in your application. It only serves as a sample
+**NB!** Do not SetContentView() twice in your application. Two approaches here are written as an example
 
 ### iOS  
 
