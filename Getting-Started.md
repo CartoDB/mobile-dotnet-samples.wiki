@@ -14,12 +14,15 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
   * Android  
   * iOS  
 
-1. First ordered list item  
+1. Uploading your data to carto.com, create a map visualization (optional)  
 2. Creating a license key for your app in carto.com key management  
   * Android  
   * iOS  
 1. Actual numbers don't matter, just that it's a number  
+1. Actual numbers don't matter, just that it's a number  
 4. And another item.  
+  * Android  
+  * iOS  
 
 ## 1. Uploading your data to carto.com
 * Open http://carto.com, create new accountor sign in with an existing one
