@@ -127,27 +127,30 @@ public class MainActivity : Activity
 
 Add MyCartoVisBuilder.cs:
 ```
-void UpdateVis(string url)
+public class MyCartoVisBuilder : CartoVisBuilder
 {
-	ThreadPool.QueueUserWorkItem(delegate
+	MapView mapView;
+
+	public MyCartoVisBuilder(MapView mapView)
 	{
-		MapView.Layers.Clear();
+		this.mapView = mapView;
+	}
 
-		// Create VIS loader
-		CartoVisLoader loader = new CartoVisLoader();
-		loader.DefaultVectorLayerMode = true;
-		MyCartoVisBuilder builder = new MyCartoVisBuilder(MapView);
+	public override void SetCenter(MapPos mapPos)
+	{
+		mapView.SetFocusPos(mapView.Options.BaseProjection.FromWgs84(mapPos), 1.0f);
+	}
 
-		try
-		{
-			loader.LoadVis(builder, url);
-		}
-		catch (Exception e)
-		{
-			Toast.MakeText(this, e.Message, ToastLength.Short);
-		}
+	public override void SetZoom(float zoom)
+	{
+		mapView.SetZoom(zoom, 1.0f);
+	}
 
-	});
+	public override void AddLayer(Layer layer, Variant attributes)
+	{
+		// Add the layer to the map view
+		mapView.Layers.Add(layer);
+	}
 }
 ```
 
