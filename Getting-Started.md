@@ -14,7 +14,7 @@ This is a basic guide on how to get started with CARTO Mobile SDK in Xamarin. It
   * Android  
   * iOS  
 
-5. Configuruging map using viz.json of your CARTO visualization (optional)
+5. Configuring map using viz.json of your CARTO visualization (optional)
 6. Adding additional data: pins, user location etc. to the map
 
 ## 1. Uploading your data to carto.com
